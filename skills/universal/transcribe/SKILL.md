@@ -1,6 +1,6 @@
 ---
 name: transcribe
-description: Use when you need what was said in audio or video: the words, who said them or when. That covers a recording, call, podcast, YouTube link, a show's new episodes, or a time offset to cite. Never scrape captions or guess from a summary instead.
+description: "Use when you need what was said in audio or video: the words, who said them or when. That covers a recording, call, podcast, YouTube link, a show's new episodes, or a time offset to cite. Never scrape captions or guess from a summary instead."
 argument-hint: "[show | file] [youtube-url]"
 platforms: [darwin]
 ---
