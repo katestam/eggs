@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# transcribe-file: word-timed transcript of local audio or video files (WhisperX, CPU).
+#
+#   transcribe-file [--model large-v3] [--lang en] [--out DIR] FILE...
+#
+# For each FILE, writes DIR/<name>.json (WhisperX segments with word times) and
+# prints every segment as "<name> [start-end] text", so each line names its source.
+# Uses the WhisperX venv from ~/transcription-pipeline (override: TRANSCRIBE_VENV).
+set -euo pipefail
+VENV="${TRANSCRIBE_VENV:-$HOME/transcription-pipeline/venv}"
+[ -x "$VENV/bin/python" ] || { echo "transcribe-file: no venv at $VENV" >&2; exit 1; }
+exec "$VENV/bin/python" -I - "$@" <<'PY'
+import argparse, json, os, sys
+p = argparse.ArgumentParser(prog="transcribe-file")
+p.add_argument("files", nargs="+")
+p.add_argument("--model", default="large-v3")
+p.add_argument("--lang", default="en")
+p.add_argument("--out", default=".")
+a = p.parse_args(sys.argv[1:])
+import whisperx
+os.makedirs(a.out, exist_ok=True)
+model = whisperx.load_model(a.model, "cpu", compute_type="int8", language=a.lang)
+align, meta = whisperx.load_align_model(language_code=a.lang, device="cpu")
+for f in a.files:
+    name = os.path.splitext(os.path.basename(f))[0]
+    audio = whisperx.load_audio(f)
+    r = model.transcribe(audio, batch_size=8)
+    r = whisperx.align(r["segments"], align, meta, audio, "cpu")
+    r["source"] = os.path.abspath(f)
+    out = os.path.join(a.out, name + ".json")
+    with open(out, "w") as fh:
+        json.dump(r, fh, indent=1)
+    for s in r["segments"]:
+        print(f'{name} [{s["start"]:.2f}-{s["end"]:.2f}] {s["text"].strip()}')
+    print(f"# wrote {out}", file=sys.stderr)
+PY

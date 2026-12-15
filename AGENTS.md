@@ -42,7 +42,12 @@ Leave alone anything in a harness's skills folder that eggs doesn't manage (for 
 ## Config and MCP
 
 - `config/<harness>/`: settings files, or the parts of them worth keeping, with a note on where each one goes. Merge them into the existing file rather than replacing it.
+- `config/claude/agents/`: Claude Code subagent definitions. Copy each to `~/.claude/agents/`.
 - `mcp/`: one Markdown file per MCP server, covering what it's for, how to add it to each harness, and which env vars it needs (names only).
+
+## Bin
+
+`bin/`: small CLIs that skills call. Copy each to `~/.local/bin/` (on PATH) and keep it executable.
 
 ## Machines
 
