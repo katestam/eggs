@@ -1,6 +1,6 @@
 ---
 name: transcribe
-description: Transcribe audio or video. Use for `/transcribe <show>`, `/transcribe <show> <url>`, a YouTube link to transcribe, catching up on a show's new episodes, or a local recording that needs a word-timed transcript. Never scrape YouTube captions instead.
+description: Use when you need what was said in audio or video: the words, who said them or when. That covers a recording, call, podcast, YouTube link, a show's new episodes, or a time offset to cite. Never scrape captions or guess from a summary instead.
 argument-hint: "[show | file] [youtube-url]"
 platforms: [darwin]
 ---
