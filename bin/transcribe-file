@@ -1,15 +1,37 @@
 #!/usr/bin/env bash
-# transcribe-file: word-timed transcript of local audio or video files (WhisperX, CPU).
+# transcribe-file: word-timed transcript of audio or video (WhisperX, CPU).
 #
-#   transcribe-file [--model large-v3] [--lang en] [--out DIR] FILE...
+#   transcribe-file [--model large-v3] [--lang en] [--out DIR] FILE_OR_URL...
 #
-# For each FILE, writes DIR/<name>.json (WhisperX segments with word times) and
+# For each input, writes DIR/<name>.json (WhisperX segments with word times) and
 # prints every segment as "<name> [start-end] text", so each line names its source.
-# Uses the WhisperX venv from ~/transcription-pipeline (override: TRANSCRIBE_VENV).
+# A URL is fetched first with yt-dlp (audio only).
+#
+# Finds a Python with whisperx in this order: $TRANSCRIBE_VENV, ~/.local/share/whisperx/venv,
+# python3 on PATH. To set one up:
+#   python3 -m venv ~/.local/share/whisperx/venv && ~/.local/share/whisperx/venv/bin/pip install whisperx
 set -euo pipefail
-VENV="${TRANSCRIBE_VENV:-$HOME/transcription-pipeline/venv}"
-[ -x "$VENV/bin/python" ] || { echo "transcribe-file: no venv at $VENV" >&2; exit 1; }
-exec "$VENV/bin/python" -I - "$@" <<'PY'
+PY=""
+for v in "${TRANSCRIBE_VENV:-}" "$HOME/.local/share/whisperx/venv"; do
+  [ -n "$v" ] && [ -x "$v/bin/python" ] && { PY="$v/bin/python"; break; }
+done
+[ -z "$PY" ] && command -v python3 >/dev/null && python3 -c 'import whisperx' 2>/dev/null && PY=python3
+[ -z "$PY" ] && { sed -n '9,12p' "$0" | sed 's/^# \{0,1\}//' >&2; echo "transcribe-file: no Python with whisperx found" >&2; exit 1; }
+command -v ffmpeg >/dev/null || { echo "transcribe-file: needs ffmpeg" >&2; exit 1; }
+
+args=() fetched=""
+for a in "$@"; do
+  if [[ "$a" =~ ^https?:// ]]; then
+    YTDLP="$(command -v yt-dlp || true)"; [ -z "$YTDLP" ] && [ -x "$(dirname "$PY")/yt-dlp" ] && YTDLP="$(dirname "$PY")/yt-dlp"
+    [ -n "$YTDLP" ] || { echo "transcribe-file: needs yt-dlp for URLs" >&2; exit 1; }
+    fetched="${fetched:-$(mktemp -d)}"
+    args+=("$("$YTDLP" -q -x --audio-format wav --no-playlist -o "$fetched/%(id)s.%(ext)s" --print after_move:filepath "$a")")
+  else
+    args+=("$a")
+  fi
+done
+
+exec "$PY" -I - "${args[@]}" <<'PY'
 import argparse, json, os, sys
 p = argparse.ArgumentParser(prog="transcribe-file")
 p.add_argument("files", nargs="+")

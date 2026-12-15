@@ -18,5 +18,5 @@ Keep these files public-safe: use nicknames, not hostnames, IP addresses or Tail
 
 ## For `transcribe-file`
 
-- ffmpeg
-- A Python venv with `whisperx`, at `~/transcription-pipeline/venv` (or set `TRANSCRIBE_VENV`)
+- ffmpeg, and yt-dlp for URLs
+- A Python venv with `whisperx` at `~/.local/share/whisperx/venv` (or set `TRANSCRIBE_VENV`). Its header has the setup command.
