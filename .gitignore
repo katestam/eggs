@@ -1,0 +1,8 @@
+# secrets never go in eggs
+.env
+.env.*
+!*.example
+*.key
+*.pem
+secrets/
+.DS_Store
