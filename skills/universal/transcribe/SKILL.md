@@ -1,11 +1,11 @@
 ---
 name: transcribe
-description: "Use when you need what was said in audio or video: the words, who said them or when. That covers a recording, call, podcast, YouTube link, new episodes of a show, or a time offset to cite. Never scrape captions or guess from a summary instead."
+description: "Use when you need what was said in audio or video: the words, who said them or when. That covers a recording, call, meeting, video link or a time offset to cite. Never scrape captions or guess from a summary instead."
 ---
 
 # transcribe
 
-1. **Look for a pipeline first.** If the project, the harness instructions or a README names a transcription pipeline for this source (a show, a podcast feed), use it and follow its rules. They win over this file.
+1. **Look for a pipeline first.** If the project, the harness instructions or a README names a transcription pipeline for this kind of source, use it and follow its rules. They win over this file.
 2. **Check what can run.** Run `command -v transcribe-file ffmpeg yt-dlp`. Promise only what's there. If something's missing, say so and ask before installing. `transcribe-file`'s header says how to set it up.
 3. **Transcribe.** Run `transcribe-file [--out DIR] FILE_OR_URL...`. It takes a local file or a URL and writes word-timed JSON. It prints one line per segment, starting with the source's name. Long recordings take a while on CPU, so run them in the background and wait the way your harness does, without polling.
 4. **Several sources?** Transcribe each one on its own (see `one-per-source`), and keep every line tied to its source.
