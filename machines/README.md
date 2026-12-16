@@ -15,6 +15,7 @@ Keep these files public-safe: use nicknames, not hostnames, IP addresses or Tail
 
 - Homebrew
 - Xcode command line tools, with the license accepted (`sudo xcodebuild -license accept`)
+- Docker, through Colima: `brew install colima docker docker-compose`, then `colima start`. So `docker compose` finds its plugin, `~/.docker/config.json` has `"cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]`. Agents use it for local stores such as Postgres 17.
 
 ## For `transcribe-file`
 
