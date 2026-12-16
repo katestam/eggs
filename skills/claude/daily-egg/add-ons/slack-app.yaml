@@ -1,0 +1,11 @@
+display_information:
+  name: The Daily Egg
+features:
+  bot_user:
+    display_name: The Daily Egg
+  app_home:
+    messages_tab_enabled: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
