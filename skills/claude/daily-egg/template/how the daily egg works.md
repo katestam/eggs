@@ -82,7 +82,7 @@ Ids are `L-`, the date the loop was opened, and the next unused number for that 
 - `waiting`: someone else owes it, and it affects the owner.
 - `watch`: nobody owes it yet, but the owner will want to know when it moves (e.g. a pending decision).
 
-`notes` holds what the owner needs to know to act on a loop, as short bullets: what was asked and why, the details, numbers and decisions involved, and links to related docs. It isn't for progress; that goes in `log`. The egg writes notes when it opens a loop, unless the title says everything, and adds a bullet when a check turns up new context. It paraphrases and never quotes people. The owner can add or change notes too, by asking their own Claude to edit this file. The egg never removes or rewrites a note. Notes show only on the canvas, never in the egg, and stay with the loop when it closes.
+`notes` holds what the owner needs to know to act on a loop, as short bullets: what was asked and why, the details, numbers and decisions involved, and links to related docs. It isn't for progress; that goes in `log`. The egg writes notes when it opens a loop, unless the title says everything, and adds a bullet when a check turns up new context. It paraphrases and never quotes people. The owner can add or change notes too, by asking their own Claude to edit this file. The egg never removes or rewrites a note. Notes never show in the egg or on the canvas, where each loop's line links to them, and stay with the loop when it closes.
 
 Keep every log line. A loop that has been closed for 14 days moves, whole, from `## Closed` to `closed loops/YYYY-MM.md` (the month it closed; create the file if needed, newest loops at the top). Nothing is ever deleted.
 
@@ -142,7 +142,7 @@ Read `open loops.md` and `areas.md`. If either of them or `settings.md` is missi
 
 Window start = `--since`, else `last_run`, else 7 days ago.
 
-Then, if `canvas` in `settings.md` has an id, read the dashboard canvas (`slack_read_canvas`) and apply only two kinds of change. Slack may return checklist lines starting with `*` or `-`; treat them the same, and `[x]` or `[X]` as ticked.
+Then, if `canvas` in `settings.md` has an id, read the dashboard canvas (`slack_read_canvas`) and apply only two kinds of change. Slack may return checklist lines starting with `*` or `-`; treat them the same, and `[x]` or `[X]` as ticked. Ignore lines nested under a loop.
 - A ticked line with a loop id → close that loop: "Closed by the owner in the canvas". Ignore ids that aren't in `open loops.md`.
 - A new line without a loop id → a new loop in the area it's under (Other if it's not under one), opened today, `from: added by the owner in the canvas`. Its type comes from its emoji (💬 reply, 🔥 or 🪺 mine, ⏳ waiting, 👀 watch); with no emoji, it's `mine`.
 
@@ -258,10 +258,9 @@ Tick a box to close a loop · add a line under an area to add one · updated Tue
 
 ## Website redesign
 
-- [ ] 💬 Lee: does the new header ship with the launch? · [#proj-website](https://…) · 3d · L-20260311-04
-- [ ] ⏳ Sam: finishing the redirect PR #123 · [#proj-website](https://…) · 7d · L-20260308-09
-- [ ] 🔥 Finish launch summary with Sam · [1:1 with Priya](https://…) · 1d · L-20260308-01
-    - Bring the draft timeline and the open questions from 3/8
+- [ ] 💬 Lee: does the new header ship with the launch? Asked after the 3/10 review; nobody has answered [link](https://…) · [#proj-website](https://…) · 3d · L-20260311-04
+- [ ] ⏳ Sam: finishing the redirect PR #123. Two review comments left; Sam said Thursday [link](https://…) · [#proj-website](https://…) · 7d · L-20260308-09
+- [ ] 🔥 Finish launch summary with Sam. Bring the draft timeline and the open questions from 3/8 [link](https://…) · [1:1 with Priya](https://…) · 1d · L-20260308-01
 
 ## Other
 
@@ -277,7 +276,7 @@ Tick a box to close a loop · add a line under an area to add one · updated Tue
 Hiring · Vendor review · …
 ```
 
-Areas in the same order as the egg, items in tag order, each with its age since `opened` and its loop id last. A loop with `notes` gets them as plain bullets nested under it, word for word. **By person** lists, for each person with an open loop, what the owner owes them and what they owe the owner. Then read the canvas back and check every open loop id is on it; if not, write it again once, and note it in `## Checked`.
+Areas in the same order as the egg, items in tag order, each with its age since `opened` and its loop id last. Each loop is one line, with nothing nested under it: its emoji and title, then one short sentence on where it stands and what the owner needs to know, from its `notes` and latest `log` line. End that sentence with `[link]` to the loop's heading in `open loops.md` on GitHub (the repo's GitHub URL, `/blob/main/open%20loops.md#` and the heading's GitHub anchor). **By person** lists, for each person with an open loop, what the owner owes them and what they owe the owner. Then read the canvas back and check every open loop id is on it; if not, write it again once, and note it in `## Checked`.
 
 ### 8. Send
 
