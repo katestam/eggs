@@ -18,21 +18,21 @@ _What the daily egg needs to know about you. `/daily-egg` fills this in during s
 - send as: self-DM          # self-DM | bot
 - canvas: none              # the egg fills this in on its first real run
 - schedule: weekdays 8:00, backup 9:00    # or e.g. Mon-Thu 7:30, backup 8:30
-- cloud task: none          # trigger id and link
 
 ## Voice
 - voice: enlightened egg    # enlightened egg | plain | describe your own
 
-## On your computer
-- copy egg files to: off    # off | a folder
-- meeting notes: off        # off | on (needs granola)
-- notes folder: none        # meeting note paths below are inside this folder
+## Vault
+- vault: TODO                  # the Obsidian vault or folder the egg keeps its notes in
+- areas folder: work/          # one folder per area; loops are notes inside it
+- days folder: days/           # one note per egg
+- state: daily egg/egg state.md
+- link style: plain            # plain | wiki (Obsidian [[links]])
+- people notes: none           # none | a folder with one note per person, to link to
+- meeting notes: off           # off | on (needs granola)
 - 1-on-1 notes: 1-on-1s/
 - other meeting notes: meetings/
-- note templates: none      # none | paths to your own 1-on-1 and meeting templates
-- link style: plain         # plain | wiki (Obsidian [[links]])
-- people notes: none        # none | a folder with one note per person, to link to
-- work notes: none          # none | a folder with one folder or note per project, to link to
+- note templates: none         # none | paths to your own 1-on-1 and meeting templates
 
 ## Notes
 _Anything else the egg should know, in your own words._
