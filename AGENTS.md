@@ -3,15 +3,15 @@
 This repo, **eggs**, is Kate's single source of truth for agent setup: skills, harness config, MCP servers and machine setup. When you're opened here, your job is usually one of the following:
 
 1. **Add or change something.** Edit the files here, commit, push, then distribute.
-2. **Distribute.** Copy skills and config from here to wherever each harness reads them, on this machine.
+2. **Distribute.** Symlink skills, agents and bin from here into wherever each harness reads them, on this machine. Config files that get merged are still copied.
 3. **Configure a machine.** Read `machines/` and set this machine up to match, then record anything new about it.
 4. **Pull something in.** Find a skill or setting that exists on this machine but not in eggs, and add it here.
 
 ## Rules
 
-- **eggs is the source.** Never edit an installed copy (for example `~/.claude/skills/x`) and leave eggs behind. Change it here, then copy it out.
+- **eggs is the source.** Installed skills, agents and bin are symlinks into eggs, so editing them edits eggs. A new skill needs its link made.
 - **This repo is public.** Never commit secrets, API keys, tokens, `.env` files, emails, IP addresses, Tailscale names or anything else private. Write the *name* of an env var, not its value. If a config file has secrets in it, commit a redacted `*.example` version instead. When unsure, ask.
-- **Don't clobber.** Before overwriting an installed skill or config file, diff it against eggs. If the installed copy has changes that eggs doesn't, ask before overwriting, or pull those changes in first.
+- **Don't clobber.** Before replacing an installed skill or config file with a link or a merge, diff it against eggs. If the installed copy has changes that eggs doesn't, ask before overwriting, or pull those changes in first.
 - **Keep skills short.** Don't pad them. Kate edits the prose herself.
 - No sync scripts unless Kate asks for one. You are the sync mechanism.
 
@@ -42,12 +42,12 @@ Leave alone anything in a harness's skills folder that eggs doesn't manage (for 
 ## Config and MCP
 
 - `config/<harness>/`: settings files, or the parts of them worth keeping, with a note on where each one goes. Merge them into the existing file rather than replacing it.
-- `config/claude/agents/`: Claude Code subagent definitions. Copy each to `~/.claude/agents/`.
+- `config/claude/agents/`: Claude Code subagent definitions. Symlink each into `~/.claude/agents/`.
 - `mcp/`: one Markdown file per MCP server, covering what it's for, how to add it to each harness, and which env vars it needs (names only).
 
 ## Bin
 
-`bin/`: small CLIs that skills call. Copy each to `~/.local/bin/` (on PATH) and keep it executable.
+`bin/`: small CLIs that skills call. Symlink each into `~/.local/bin/` (on PATH) and keep it executable.
 
 ## Machines
 
