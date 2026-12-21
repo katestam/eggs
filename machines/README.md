@@ -10,6 +10,7 @@ Keep these files public-safe: use nicknames, not hostnames, IP addresses or Tail
 - The harnesses in use: Claude Code (`claude`)
 - The eggs repo, cloned to `~/code/eggs`
 - `~/.local/bin` on PATH, for the CLIs in `bin/`
+- python3, for `babysit-pr`'s `pr-wait`
 
 ## macOS
 
