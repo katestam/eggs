@@ -41,7 +41,7 @@ command output, temporary test run before cleanup, scenario run, or
 before/after captures). When no permanent test cleared the repo's bar, write
 `Tests kept: none` and show the proof instead.
 
-End the description with the callout from the `signing-messages` skill. It
+End the description with the signature from the `signing-messages` skill. It
 replaces any footer the harness adds, such as `🤖 Generated with Claude Code`,
 so there is only one.
 
