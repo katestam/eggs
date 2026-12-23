@@ -32,7 +32,7 @@ when GraphQL is low.
 - CodeRabbit is advisory: fix real bugs it catches, but never wait for it or
   hold a merge on it.
 - Dismiss false positives or low-value asks with a written reason and resolve
-  the thread (`leaving-pr-comments`).
+  the thread (`signing-messages`).
 - Keep the PR small: prove each fix, keep a permanent test only if it clears
   the repo's testing bar, and prefer deleting or narrowing code. If review
   fixes start growing the PR meaningfully, stop immediately and check with the
